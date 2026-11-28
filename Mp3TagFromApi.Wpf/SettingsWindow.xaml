@@ -1,7 +1,7 @@
 <Window x:Class="Mp3TagFromApi.Wpf.SettingsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Mp3TagFromApi settings"
+        Title="Mp3Tag FromApi settings"
         Icon="app.ico"
         Width="640" SizeToContent="Height" ResizeMode="NoResize"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
@@ -13,7 +13,7 @@
             <Button x:Name="UpdateButton" DockPanel.Dock="Right" Content="Check for updates" VerticalAlignment="Center"
                     Click="OnCheckForUpdates" />
             <StackPanel Margin="16,0,16,0" VerticalAlignment="Center">
-                <TextBlock Text="Mp3TagFromApi" FontSize="22" FontWeight="SemiBold" />
+                <TextBlock Text="Mp3Tag FromApi" FontSize="22" FontWeight="SemiBold" />
                 <TextBlock x:Name="VersionText" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
                 <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap">
                     <Run Text="© 2026 Per Hejndorf ·" />

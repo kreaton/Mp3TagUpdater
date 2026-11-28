@@ -1,7 +1,7 @@
 <Window x:Class="Mp3TagFromApi.Wpf.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Mp3 Tag From Api"
+        Title="Mp3Tag FromApi"
         Icon="app.ico"
         Width="1180" Height="720" MinWidth="760" MinHeight="460"
         WindowStartupLocation="CenterScreen"

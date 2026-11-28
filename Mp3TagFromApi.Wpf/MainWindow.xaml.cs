@@ -491,7 +491,7 @@ public partial class MainWindow : Window
                 parts.Add($"{Count(byHand, "file")} edited by hand.");
 
             if (_plan.Unreadable.Count is > 0 and var unreadable)
-                parts.Add($"{Count(unreadable, "file")} can't be read. Repair {(unreadable == 1 ? "it" : "them")} with Mp3TagUpdater first.");
+                parts.Add($"{Count(unreadable, "file")} can't be read. Repair {(unreadable == 1 ? "it" : "them")} with Mp3Tag Updater first.");
             text = string.Join(" ", parts);
         }
 
