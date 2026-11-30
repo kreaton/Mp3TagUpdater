@@ -10,7 +10,7 @@ namespace Mp3TagUpdater.Wpf;
 public partial class AboutWindow : Window
 {
     // Public GitHub repo whose releases BuildRelease.ps1 uploads to
-    private const string RepoUrl = "https://github.com/kreaton/Mp3TagUpdater";
+    public const string RepoUrl = "https://github.com/kreaton/Mp3TagUpdater";
 
     private readonly UpdateManager _updateManager = new(new GithubSource(RepoUrl, accessToken: null, prerelease: false));
 

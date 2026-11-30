@@ -32,4 +32,9 @@
     <PackageReference Include="Velopack" Version="1.2.161" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Update check on start, shared with Mp3TagUpdater -->
+    <Compile Include="..\Shared\BackgroundUpdate.cs" Link="Shared\BackgroundUpdate.cs" />
+  </ItemGroup>
+
 </Project>
