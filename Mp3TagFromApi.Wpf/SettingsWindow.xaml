@@ -16,9 +16,16 @@
                 <TextBlock Text="Mp3Tag FromApi" FontSize="22" FontWeight="SemiBold" />
                 <TextBlock x:Name="VersionText" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
                 <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap">
-                    <Run Text="© 2026 Per Hejndorf ·" />
+                    <Hyperlink NavigateUri="https://github.com/kreaton" RequestNavigate="OnLink" ToolTip="github.com/kreaton">© 2026 Per Hejndorf</Hyperlink><Run Text=" ·" />
                     <Hyperlink NavigateUri="https://github.com/kreaton/Mp3TagUpdater/blob/main/LICENSE" RequestNavigate="OnLink">MIT License</Hyperlink>
                     <Run Text="· Built with TagLibSharp (LGPL-2.1) and Velopack" />
+                </TextBlock>
+                <!-- Buy Me a Coffee's own button, at the height their embed code uses for the small one. -->
+                <TextBlock Margin="0,8,0,0" HorizontalAlignment="Left">
+                    <Hyperlink NavigateUri="https://www.buymeacoffee.com/phejndorf" RequestNavigate="OnLink" TextDecorations="{x:Null}"
+                               ToolTip="buymeacoffee.com/phejndorf" AutomationProperties.Name="Buy me a coffee">
+                        <Image Source="/Assets/bmc-button.png" Width="128" Height="36" RenderOptions.BitmapScalingMode="HighQuality" />
+                    </Hyperlink>
                 </TextBlock>
             </StackPanel>
         </DockPanel>

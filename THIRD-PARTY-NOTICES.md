@@ -29,6 +29,7 @@ Used to build, test or render promotional material only; not part of the shipped
 |---|---|---|
 | `Mp3TagUpdater.Wpf/app.ico`, `images/banner.png` | The tile and music note are reused from the author's Audiofile Player (formerly MP3 Player) icon, which the author AI-generated with an image-generation tool. The green update badge, the layout and the banner were drawn in code (Python with Pillow) with Claude Code, under the author's direction. The banner text is set in Segoe UI from the Windows fonts folder and is rendered into the image; no font file is distributed | MIT (as part of this project) |
 | `Mp3TagFromApi.Wpf/app.ico` | The Mp3TagUpdater icon above, with the green update badge replaced by a yellow lightning bolt on a dark blue disc, drawn in code (PowerShell with System.Drawing) with Claude Code, under the author's direction | MIT (as part of this project) |
+| `Mp3TagUpdater.Wpf/Assets/bmc-button.png`, `Mp3TagFromApi.Wpf/Assets/bmc-button.png` | Buy Me a Coffee's official yellow button from their brand assets, resized by the author to 256 × 72 px; links to the author's own Buy Me a Coffee page | Buy Me a Coffee brand asset, used as they provide it for creators' links; not covered by this project's MIT License |
 
 ## Online services (Mp3TagFromApi)
 
@@ -38,4 +39,4 @@ The test suite writes its own mp3 files at run time; none are stored in the repo
 
 ## Trademarks
 
-Microsoft, Windows, .NET and other Microsoft product names are trademarks of the Microsoft group of companies. Spotify is a trademark of Spotify AB. Discogs is a trademark of Zink Media, LLC. All other product names, logos and brands mentioned in this repository are the property of their respective owners. They are used only to identify the services and tools this project works with, and their use does not imply endorsement.
+Microsoft, Windows, .NET and other Microsoft product names are trademarks of the Microsoft group of companies. Spotify is a trademark of Spotify AB. Discogs is a trademark of Zink Media, LLC. All other product names, logos and brands mentioned in this repository are the property of their respective owners. They are used only to identify the services and tools this project works with, and their use does not imply endorsement. Buy Me a Coffee and its cup logo are trademarks of Buy Me a Coffee.
