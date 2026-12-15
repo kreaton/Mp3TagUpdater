@@ -7,7 +7,7 @@
 #   .\BuildRelease.ps1 -LocalOnly  build and pack into .\Releases only
 #
 # Requires the vpk tool, matching the Velopack package version in the csproj:
-#   dotnet tool install -g vpk --version 1.2.161
+#   dotnet tool install -g vpk --version 1.3.39-g8d2844f
 # and, unless -LocalOnly, a GitHub token: $env:GH_TOKEN, otherwise the GitHub CLI (gh auth login).
 # The releases repository needs at least one commit (a README will do) before the first upload.
 param([switch]$LocalOnly)

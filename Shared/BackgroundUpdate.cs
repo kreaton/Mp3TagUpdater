@@ -14,9 +14,9 @@ internal static class BackgroundUpdate
     private static Task<UpdateInfo?>? _download;
 
     /// <summary>Starts the check and download without waiting. Call after VelopackApp.Build().Run().</summary>
-    public static void Start(string releasesUrl)
+    public static void Start(string releasesUrl, bool prerelease = false)
     {
-        var manager = new UpdateManager(new GithubSource(releasesUrl, accessToken: null, prerelease: false));
+        var manager = new UpdateManager(new GithubSource(releasesUrl, accessToken: null, prerelease: prerelease));
         if (!manager.IsInstalled)
             return; // run from Visual Studio or a build folder: nothing to update
 
@@ -41,6 +41,7 @@ internal static class BackgroundUpdate
     /// Call when the app has closed. If a download finished, hands it to Velopack's updater, which waits
     /// for this process to exit and installs it silently without restarting the app.
     /// A download that hasn't finished is dropped and starts over at the next start.
+    /// If the app never closes normally (killed, or at sign-out), Velopack installs the download at the next start.
     /// </summary>
     public static void ApplyOnExit()
     {
