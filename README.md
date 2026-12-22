@@ -6,6 +6,10 @@
 ![.NET 10](https://img.shields.io/badge/.NET-10-lightgrey)
 ![WPF](https://img.shields.io/badge/UI-WPF-lightgrey)
 
+⭐ If Mp3TagUpdater earns a place on your machine, [star it on GitHub](https://github.com/kreaton/Mp3TagUpdater) — it's free, made by one developer, and stars are how other people find it. I'd also be grateful if you <a href="https://www.buymeacoffee.com/phejndorf"><img src="https://img.shields.io/badge/buy%20me%20a%20coffee-FFDD00?style=flat&logo=buymeacoffee&logoColor=black" alt="buy me a coffee ☕" align="top"></a> to show your appreciation.
+
+⬇️ **[Download the installer](https://github.com/kreaton/Mp3TagUpdater/releases/latest/download/Mp3TagUpdater-win-Setup.exe)** · [How to install](#install)
+
 ![Mp3TagUpdater: repair broken mp3 tags and fill in missing albums from the folder name](images/banner.png)
 
 **Fix the mp3 files your player can't read, and give every song an album.**
@@ -20,9 +24,9 @@ Mp3TagUpdater checks a folder of `.mp3` files, repairs tag faults that make file
 
 **[Download the installer](https://github.com/kreaton/Mp3TagUpdater/releases/latest/download/Mp3TagUpdater-win-Setup.exe)** and run it. If your PC doesn't have the .NET 10 Desktop Runtime yet, the installer adds it.
 
-The installer isn't code-signed, so Windows may warn you about it. To continue, choose **More info → Run anyway**.
+The installer isn't code-signed and not many people have downloaded it yet, so expect warnings along the way.
 
-The app checks for a newer version each time it starts, downloads it in the background and installs it when you close the app. To update right away, click the ⓘ button and choose **Check for updates**. To remove the app, use **Settings → Apps → Installed apps** in Windows.
+The [illustrated install guide](https://kreaton.github.io/WindowsApps/#install) shows each step, and also covers [other blockers](https://kreaton.github.io/WindowsApps/#blocked) such as Smart App Control, antivirus and work PCs.
 
 ## How to use it
 
