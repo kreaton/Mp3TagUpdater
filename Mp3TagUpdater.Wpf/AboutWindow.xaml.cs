@@ -2,8 +2,7 @@ using System.Diagnostics;
 using System.Windows;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
-using Velopack;
-using Velopack.Sources;
+using Mp3Tag.Wpf.Shared;
 
 namespace Mp3TagUpdater.Wpf;
 
@@ -11,8 +10,6 @@ public partial class AboutWindow : Window
 {
     // Public GitHub repo whose releases BuildRelease.ps1 uploads to
     public const string RepoUrl = "https://github.com/kreaton/Mp3TagUpdater";
-
-    private readonly UpdateManager _updateManager = new(new GithubSource(RepoUrl, accessToken: null, prerelease: false));
 
     public AboutWindow()
     {
@@ -36,30 +33,36 @@ public partial class AboutWindow : Window
 
     private async void OnCheckForUpdates(object sender, RoutedEventArgs e)
     {
-        if (!_updateManager.IsInstalled)
+        if (!Updater.IsAvailable)
         {
             MessageBox.Show(this, "Updates are only available in the installed app.", "Check for updates", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
 
+        // This window can be closed while it waits for GitHub, so it holds on to the main window.
+        Window mainWindow = Owner;
         UpdateButton.IsEnabled = false;
         try
         {
-            var newVersion = await _updateManager.CheckForUpdatesAsync();
-            if (newVersion is null)
+            if (await Updater.DownloadLatestAsync() is not { } update)
             {
                 MessageBox.Show(this, "You have the latest version.", "Check for updates", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
-            var confirm = MessageBox.Show(this,
-                $"Version {newVersion.TargetFullRelease.Version} is available. Download and install it now?",
-                "Check for updates", MessageBoxButton.YesNo, MessageBoxImage.Question);
-            if (confirm != MessageBoxResult.Yes)
+            if (Updater.IsAnotherCopyRunning())
+            {
+                MessageBox.Show(this,
+                    $"Version {update.Version} is ready. It installs when you close all open copies of the app.",
+                    "Check for updates", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
+            }
 
-            await _updateManager.DownloadUpdatesAsync(newVersion);
-            _updateManager.ApplyUpdatesAndRestart(newVersion);
+            var confirm = MessageBox.Show(this,
+                $"Version {update.Version} is ready. Do you want to restart the app and install it now?\n\nIf you choose No, it installs when you close the app.",
+                "Check for updates", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (confirm == MessageBoxResult.Yes)
+                Updater.CloseAndInstall(mainWindow);
         }
         catch (Exception ex)
         {

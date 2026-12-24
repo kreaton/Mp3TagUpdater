@@ -34,7 +34,7 @@
 
   <ItemGroup>
     <!-- Update check on start, shared with Mp3TagFromApi -->
-    <Compile Include="..\Shared\BackgroundUpdate.cs" Link="Shared\BackgroundUpdate.cs" />
+    <Compile Include="..\Shared\Updater.cs" Link="Shared\Updater.cs" />
   </ItemGroup>
 
 </Project>
